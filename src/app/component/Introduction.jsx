@@ -87,8 +87,8 @@ const Introduction = () => {
                   <h2 className="text-2xl md:text-4xl font-bold tracking-tight bg-gradient-to-r from-gray-400 via-gray-200 to-gray-500 bg-clip-text text-transparent">
   Creating digital stories
 </h2>
-                    <div className="relative flex justify-center mt-2">
-                        <div className="h-0.5 w-16 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full" />
+                    <div className="relative flex justify-center ">
+                    <div className="h-[2px] w-24 bg-gradient-to-r from-transparent via-cyan-500 to-transparent mx-auto mt-4" />
                     </div>
                 </div>
 

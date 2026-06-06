@@ -85,8 +85,9 @@ export default function UniqueEducationSection() {
                     <div className="lg:col-span-7 flex flex-col justify-center">
                         <div className="mb-10 pl-4">
                             <div className="text-xs font-mono tracking-widest text-cyan-400 uppercase">Chronicle</div>
-                            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mt-1">
-                                Education & <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Milestones</span>
+                            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mt-1 bg-gradient-to-r from-gray-200 via-gray-400 to-gray-700 bg-clip-text text-transparent">
+                                Education & 
+                                Milestones
                             </h2>
                         </div>
 
