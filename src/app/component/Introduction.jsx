@@ -1,370 +1,272 @@
 "use client";
-import React, { useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
-    FaUserCircle,
-    FaFolderOpen,
-    FaArrowRight,
-    FaGithub,
-    FaLinkedin,
+    FaYoutube,
+    FaInstagram,
     FaTwitter,
-    FaCode,
-    FaRocket,
-    FaAward,
-    FaCheckCircle,
-    FaStar,
-    FaHeart
+    FaArrowRight,
+    FaTerminal,
+    FaUser,
+    FaPaperPlane,
+    FaVideo,
+    FaUsers,
+    FaHeart,
+    FaRobot
 } from 'react-icons/fa';
 
 const Introduction = () => {
-    const [hoveredSkill, setHoveredSkill] = useState(null);
+    const [messages, setMessages] = useState([
+        { id: 1, type: 'bot', text: "Hey! I'm Alex's AI Manager. Ask me about his content or stats!" }
+    ]);
+    const [inputValue, setInputValue] = useState('');
+    const [isTyping, setIsTyping] = useState(false);
+    const chatEndRef = useRef(null);
 
     const stats = [
-        { number: "4+", label: "Years Experience", icon: <FaCode /> },
-        { number: "25+", label: "Projects Done", icon: <FaRocket /> },
-        { number: "15+", label: "Happy Clients", icon: <FaAward /> }
+        { number: "500K+", label: "Followers", icon: <FaUsers /> },
+        { number: "12M+", label: "Views", icon: <FaVideo /> },
+        { number: "8.5%", label: "Engagement", icon: <FaHeart /> }
     ];
 
-    const skills = [
-        "Frontend Development",
-        "Backend Development",
-        "UI/UX Design",
-        "Database Management"
+    const niches = [
+        "Tech Reviews",
+        "Cinematic Vlogging",
+        "AI Trends",
+        "Gaming"
     ];
+
+    useEffect(() => {
+        chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }, [messages, isTyping]);
+
+    const getBotResponse = (input) => {
+        const text = input.toLowerCase();
+        if (text.includes('stat') || text.includes('follower') || text.includes('sub')) {
+            return "Alex currently commands a community of 500K+ creators across YouTube and Instagram, averaging 12 Million+ views monthly!";
+        }
+        if (text.includes('brand') || text.includes('work') || text.includes('collab') || text.includes('sponsor')) {
+            return "He partners with top global brands. Hit 'Let's Collaborate' to get his Media Kit!";
+        }
+        if (text.includes('setup') || text.includes('camera') || text.includes('gear')) {
+            return "Alex shoots on the Sony FX3 with a 24-70mm lens, edited in Premiere Pro.";
+        }
+        return "Alex is open to sponsorships and brand deals. Let me know if you need specific analytics!";
+    };
+
+    const handleSendMessage = (e) => {
+        e.preventDefault();
+        if (!inputValue.trim()) return;
+
+        const userMsg = inputValue;
+        setMessages(prev => [...prev, { id: Date.now(), type: 'user', text: userMsg }]);
+        setInputValue('');
+        setIsTyping(true);
+
+        setTimeout(() => {
+            setIsTyping(false);
+            setMessages(prev => [...prev, { id: Date.now() + 1, type: 'bot', text: getBotResponse(userMsg) }]);
+        }, 1200);
+    };
+
+    const iconVariants = {
+        hover: { scale: 1.2, rotate: 8, transition: { type: "spring", stiffness: 400, damping: 10 } }
+    };
 
     return (
-        <section className="py-20 md:py-28 relative overflow-hidden">
-            {/* Floating Background Elements */}
-            <motion.div
-                className="absolute top-20 left-10 w-64 h-64 bg-gradient-to-r from-cyan-500/5 to-blue-500/5 rounded-full blur-3xl"
-                animate={{
-                    x: [0, 100, 0],
-                    y: [0, 50, 0],
-                }}
-                transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <motion.div
-                className="absolute bottom-20 right-10 w-80 h-80 bg-gradient-to-r from-cyan-500/5 to-blue-500/5 rounded-full blur-3xl"
-                animate={{
-                    x: [0, -100, 0],
-                    y: [0, -50, 0],
-                }}
-                transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
-            />
+        <section className="py-12 md:py-16 relative overflow-hidden  text-white">
+            {/* Background Blurs */}
+            <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-[450px] h-[450px] bg-blue-500/5 rounded-full blur-[140px] pointer-events-none" />
 
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
-
-                {/* Section Header with Enhanced Animation */}
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                    viewport={{ once: true }}
-                    className="text-center mb-16"
-                >
-                    <motion.span
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.2 }}
-                        animate={{
-                            boxShadow: ["0px 0px 0px rgba(6, 182, 212, 0)", "0px 0px 20px rgba(6, 182, 212, 0.3)", "0px 0px 0px rgba(6, 182, 212, 0)"]
-                        }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                        className="text-sm uppercase tracking-wider text-cyan-400 font-semibold inline-block px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-cyan-500/30"
-                    >
-                        Get to know me
-                    </motion.span>
-
-                    <div className="mt-6">
-                        {/* Single line heading with cyan to blue gradient */}
-                        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold ">
-                            <span className="bg-gradient-to-r from-gray-100 via-gray-300 to-gray-400  bg-clip-text text-transparent mr-3">
-                                About 
-                            </span>
-                            
-                            <span className="bg-gradient-to-r from-gray-400 via-gray-300 to-gray-100 bg-clip-text text-transparent">
-                                 Me
-                            </span>
-                        </h2>
-
-                        {/* Awesome Animated Underline with cyan color */}
-                        <div className="relative flex justify-center mt-6">
-                            <motion.div
-                                initial={{ width: 0 }}
-                                whileInView={{ width: 120 }}
-                                transition={{ duration: 0.8, delay: 0.4 }}
-                                className="h-0.5 bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-400 rounded-full"
-                            />
-                            <motion.div
-                                initial={{ scale: 0 }}
-                                whileInView={{ scale: 1 }}
-                                transition={{ duration: 0.5, delay: 0.6 }}
-                                className="absolute -top-3"
-                            >
-                                <motion.div
-                                    className="w-3 h-3 bg-cyan-400 rounded-full"
-                                    animate={{ scale: [1, 1.3, 1] }}
-                                    transition={{ duration: 1, repeat: Infinity }}
-                                />
-                            </motion.div>
-                            <motion.div
-                                initial={{ scale: 0 }}
-                                whileInView={{ scale: 1 }}
-                                transition={{ duration: 0.5, delay: 0.7 }}
-                                className="absolute -bottom-3"
-                            >
-                                <motion.div
-                                    className="w-2 h-2 bg-blue-400 rounded-full"
-                                    animate={{ scale: [1, 1.5, 1] }}
-                                    transition={{ duration: 1, repeat: Infinity, delay: 0.5 }}
-                                />
-                            </motion.div>
-                        </div>
+            {/* Standard Full Container */}
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                
+                {/* Heading */}
+                <div className="text-center mb-10">
+                  <h2 className="text-2xl md:text-4xl font-bold tracking-tight bg-gradient-to-r from-gray-400 via-gray-200 to-gray-500 bg-clip-text text-transparent">
+  Creating digital stories
+</h2>
+                    <div className="relative flex justify-center mt-2">
+                        <div className="h-0.5 w-16 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full" />
                     </div>
-                </motion.div>
+                </div>
 
-                <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-
-                    {/* Left Side - Image Section with Enhanced Animation */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.7 }}
+                {/* 2-Column Layout */}
+                <div className="grid md:grid-cols-12 gap-4 items-center w-full">
+                    
+                    {/* COLUMN 1: IMAGE CARD */}
+                    <motion.div 
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, ease: "easeOut" }}
                         viewport={{ once: true }}
-                        className="relative group"
+                        className="md:col-span-6 w-full max-w-md mx-auto md:mr-0 pr-0 md:pr-2"
                     >
-                        {/* Animated Border Effect with cyan */}
-                        <motion.div
-                            className="absolute -inset-1 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl"
-                            animate={{
-                                scale: [1, 1.05, 1],
-                                opacity: [0, 0.5, 0]
-                            }}
-                            transition={{ duration: 3, repeat: Infinity }}
-                        />
-
-                        {/* Main Image Card */}
-                        <motion.div
-                            className="relative rounded-2xl overflow-hidden shadow-2xl"
-                            whileHover={{ scale: 1.02 }}
-                            transition={{ duration: 0.3 }}
-                        >
-                            <img
-                                src="https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=800"
-                                alt="Professional Developer"
-                                className="w-full h-[500px] object-cover object-top transition-transform duration-700 group-hover:scale-110"
+                        <div className="group relative rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900 aspect-[3/4] transition-all duration-500 hover:border-cyan-500/30 hover:shadow-cyan-500/5">
+                            {/* Grayscale to Color image animation on hover */}
+                            <img 
+                                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=600" 
+                                alt="Profile" 
+                                className="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
                             />
-
-                            {/* Overlay Gradient with cyan */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-
-                            {/* Shine Effect */}
-                            <motion.div
-                                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-45"
-                                initial={{ x: "-100%" }}
-                                whileInView={{ x: "200%" }}
-                                transition={{ duration: 1.5, delay: 0.5 }}
-                            />
-
-                            {/* Floating Card on Image with Pulse Animation */}
-                            <motion.div
-                                initial={{ y: 20, opacity: 0 }}
-                                whileInView={{ y: 0, opacity: 1 }}
-                                transition={{ delay: 0.3, duration: 0.5 }}
-                                className="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-sm rounded-xl p-4 shadow-lg"
-                                whileHover={{ y: -5, scale: 1.02 }}
-                            >
-                                <div className="flex items-center justify-between">
-                                    <div>
-                                        <p className="text-xs text-gray-500">Currently working on</p>
-                                        <p className="text-sm font-semibold bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">E-commerce Platform</p>
-                                    </div>
-                                    <motion.div
-                                        className="w-10 h-10 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center"
-                                        whileHover={{ rotate: 360, scale: 1.1 }}
-                                        transition={{ duration: 0.5 }}
-                                        animate={{
-                                            boxShadow: ["0px 0px 0px rgba(6, 182, 212, 0)", "0px 0px 15px rgba(6, 182, 212, 0.5)", "0px 0px 0px rgba(6, 182, 212, 0)"]
-                                        }}
-                                        transition={{ duration: 2, repeat: Infinity }}
-                                    >
-                                        <FaCode className="text-white text-sm" />
+                            {/* Smooth overlay */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent transition-opacity duration-500 group-hover:from-slate-950/90" />
+                            
+                            {/* Identity info overlay */}
+                            <div className="absolute bottom-6 left-6 right-6 transform transition-transform duration-500 group-hover:translate-y-[-4px]">
+                                <h3 className="text-2xl font-bold text-white tracking-wide">Alex J. Portman</h3>
+                                <p className="text-xs text-cyan-400 font-medium">Digital Creator</p>
+                                
+                                <div className="flex gap-4 mt-4 text-base text-gray-400">
+                                    <motion.div variants={iconVariants} whileHover="hover" className="cursor-pointer hover:text-cyan-400">
+                                        <FaYoutube />
+                                    </motion.div>
+                                    <motion.div variants={iconVariants} whileHover="hover" className="cursor-pointer hover:text-cyan-400">
+                                        <FaInstagram />
+                                    </motion.div>
+                                    <motion.div variants={iconVariants} whileHover="hover" className="cursor-pointer hover:text-cyan-400">
+                                        <FaTwitter />
                                     </motion.div>
                                 </div>
-                            </motion.div>
-                        </motion.div>
-
-                        {/* Stats Floating Cards with Animation */}
-                        <motion.div
-                            initial={{ x: -30, opacity: 0, rotate: -10 }}
-                            whileInView={{ x: 0, opacity: 1, rotate: 0 }}
-                            transition={{ delay: 0.5, type: "spring" }}
-                            className="absolute -left-4 top-20 bg-white/95 backdrop-blur-sm rounded-xl shadow-xl p-3 hidden md:block"
-                            whileHover={{ scale: 1.1, x: -8, rotate: -5 }}
-                        >
-                            <div className="text-center">
-                                <div className="text-2xl font-bold bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">4+</div>
-                                <div className="text-xs text-gray-500">Years</div>
                             </div>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ x: 30, opacity: 0, rotate: 10 }}
-                            whileInView={{ x: 0, opacity: 1, rotate: 0 }}
-                            transition={{ delay: 0.6, type: "spring" }}
-                            className="absolute -right-4 bottom-32 bg-white/95 backdrop-blur-sm rounded-xl shadow-xl p-3 hidden md:block"
-                            whileHover={{ scale: 1.1, x: 8, rotate: 5 }}
-                        >
-                            <div className="text-center">
-                                <div className="text-2xl font-bold bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">25+</div>
-                                <div className="text-xs text-gray-500">Projects</div>
-                            </div>
-                        </motion.div>
+                        </div>
                     </motion.div>
 
-                    {/* Right Side - Content with Enhanced Animations */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 50 }}
+                    {/* COLUMN 2: BIO & CHATBOT */}
+                    <motion.div 
+                        initial={{ opacity: 0, x: 30 }}
                         whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.7 }}
+                        transition={{ duration: 0.6, delay: 0.1 }}
                         viewport={{ once: true }}
-                        className="space-y-8"
+                        className="md:col-span-6 space-y-4 w-full max-w-md mx-auto md:ml-0 pl-0 md:pl-2"
                     >
-                        {/* Description */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.2 }}
-                        >
-                            <motion.h3
-                                className="text-2xl md:text-3xl font-bold mb-4"
-                                animate={{
-                                    backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"]
-                                }}
-                                transition={{ duration: 5, repeat: Infinity }}
-                            >
-                                I'm <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent bg-[length:200%_auto]">Sarah Johnson</span>
-                            </motion.h3>
-                            <p className="text-gray-300 leading-relaxed">
-                                A passionate MERN stack developer with 4+ years of experience building
-                                modern, responsive, and scalable web applications. I specialize in creating
-                                seamless user experiences with clean, efficient code.
+                        {/* Bio text & Niches */}
+                        <div className="space-y-2.5">
+                            <p className="text-gray-400 text-sm md:text-base leading-relaxed">
+                                I engineer high-fidelity visual assets, deep-dive technical reviews, and high-energy live entertainment. Bridging the gap between brands and audiences.
                             </p>
-                        </motion.div>
+                            
+                            {/* Badges */}
+                            <div className="flex flex-wrap gap-1.5">
+                                {niches.map((n, i) => (
+                                    <span key={i} className="text-[10px] bg-white/5 border border-white/10 text-cyan-400 px-2.5 py-0.5 rounded">
+                                        {n}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
 
-                        {/* Expertise List with 3D Hover Effect */}
-                        <motion.div
-                            className="grid sm:grid-cols-2 gap-4"
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true }}
-                            variants={{
-                                visible: { transition: { staggerChildren: 0.1 } }
-                            }}
-                        >
-                            {skills.map((skill, index) => (
-                                <motion.div
-                                    key={index}
-                                    variants={{
-                                        hidden: { opacity: 0, x: -20, rotateY: -90 },
-                                        visible: { opacity: 1, x: 0, rotateY: 0 }
-                                    }}
-                                    whileHover={{ scale: 1.05, x: 5 }}
-                                    className="flex items-center gap-3 group cursor-pointer"
-                                    onMouseEnter={() => setHoveredSkill(index)}
-                                    onMouseLeave={() => setHoveredSkill(null)}
-                                >
-                                    <motion.div
-                                        className="w-2 h-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500"
-                                        animate={hoveredSkill === index ? { scale: [1, 1.5, 1], rotate: [0, 180, 360] } : {}}
-                                        transition={{ duration: 0.5 }}
-                                    />
-                                    <span className="text-gray-300 text-sm group-hover:text-cyan-400 transition-colors">{skill}</span>
-                                </motion.div>
-                            ))}
-                        </motion.div>
+                        {/* Chatbot Box (Height Increased to h-[300px]) */}
+                        <div className="rounded-xl border border-white/10 bg-slate-900/60 backdrop-blur-md flex flex-col h-[300px] shadow-lg overflow-hidden">
+                            {/* Header */}
+                            <div className="bg-slate-950/80 px-3 py-2 border-b border-white/5 flex items-center justify-between">
+                                <div className="flex items-center gap-1.5">
+                                    <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-pulse" />
+                                    <span className="text-[10px] font-bold text-cyan-400 tracking-wider flex items-center gap-1">
+                                        <FaTerminal className="text-[9px]" /> Creator Copilot
+                                    </span>
+                                </div>
+                                <span className="text-[9px] bg-cyan-500/10 border border-cyan-500/20 px-1.5 py-0.5 rounded text-cyan-400">AI Active</span>
+                            </div>
 
-                        {/* Personal Projects Highlight with Animated Border */}
-                        <motion.div
-                            className="border-l-4 border-cyan-500 pl-6 py-2 relative overflow-hidden"
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.4 }}
-                            whileHover={{ x: 5 }}
-                        >
-                            <motion.div
-                                className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-transparent"
-                                initial={{ x: "-100%" }}
-                                whileInView={{ x: 0 }}
-                                transition={{ delay: 0.6, duration: 0.8 }}
-                            />
-                            <motion.p
-                                className="text-gray-300 italic relative z-10"
-                                animate={{ opacity: [0.7, 1, 0.7] }}
-                                transition={{ duration: 3, repeat: Infinity }}
-                            >
-                                "I've successfully delivered 25+ projects including e-commerce platforms,
-                                portfolio websites, and interactive dashboards using React, Next.js, and Node.js."
-                            </motion.p>
-                        </motion.div>
+                            {/* Messages Container with Animation */}
+                            <div className="flex-1 overflow-y-auto p-3 space-y-2 scrollbar-thin">
+                                <AnimatePresence initial={false}>
+                                    {messages.map((msg) => (
+                                        <motion.div 
+                                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                                            exit={{ opacity: 0, scale: 0.9 }}
+                                            transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                                            key={msg.id} 
+                                            className={`flex gap-2 max-w-[90%] ${msg.type === 'user' ? 'ml-auto flex-row-reverse' : ''}`}
+                                        >
+                                            <div className={`rounded-lg px-2.5 py-1.5 text-[11px] leading-normal ${msg.type === 'user' ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white' : 'bg-slate-800/80 text-gray-200 border border-white/5'}`}>
+                                                {msg.text}
+                                            </div>
+                                        </motion.div>
+                                    ))}
+                                    {isTyping && (
+                                        <motion.div 
+                                            initial={{ opacity: 0, y: 5 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            className="flex gap-2 max-w-[80%]"
+                                        >
+                                            <div className="bg-slate-800/80 border border-white/5 rounded-lg px-2.5 py-1.5 flex items-center gap-1">
+                                                <span className="w-1 h-1 bg-cyan-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                                                <span className="w-1 h-1 bg-cyan-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                                            </div>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+                                <div ref={chatEndRef} />
+                            </div>
 
-                        {/* Stats Row with 3D Flip Effect */}
-                        <div className="flex flex-wrap gap-10 pt-4">
-                            {stats.map((stat, index) => (
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0, scale: 0, rotateY: 180 }}
-                                    whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
-                                    transition={{ delay: 0.5 + index * 0.1, type: "spring" }}
-                                    whileHover={{ y: -8, scale: 1.05 }}
-                                    className="flex items-center gap-3 cursor-pointer group"
-                                >
-                                    <motion.div
-                                        className="w-10 h-10 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 backdrop-blur-sm rounded-full flex items-center justify-center text-cyan-400 text-lg border border-cyan-500/30"
-                                        whileHover={{ rotate: 360, scale: 1.2 }}
-                                        transition={{ duration: 0.5 }}
-                                        animate={{
-                                            boxShadow: ["0px 0px 0px rgba(6, 182, 212, 0)", "0px 0px 15px rgba(6, 182, 212, 0.3)", "0px 0px 0px rgba(6, 182, 212, 0)"]
-                                        }}
-                                        transition={{ duration: 2, repeat: Infinity, delay: index * 0.5 }}
+                            {/* Suggestion Chips */}
+                            <div className="p-1 bg-slate-950/40 flex gap-1 overflow-x-auto whitespace-nowrap border-t border-white/5">
+                                {["Stats 📈", "Sponsorships 💼", "Gear 📸"].map((query, idx) => (
+                                    <button 
+                                        key={idx} 
+                                        type="button"
+                                        onClick={() => setInputValue(query)}
+                                        className="text-[9px] px-2 py-0.5 bg-slate-800 hover:bg-cyan-500/10 border border-white/10 rounded text-gray-300 hover:text-cyan-400 transition-all duration-200"
                                     >
-                                        {stat.icon}
+                                        {query}
+                                    </button>
+                                ))}
+                            </div>
+
+                            {/* Input Form */}
+                            <form onSubmit={handleSendMessage} className="p-2 bg-slate-950/60 flex gap-1.5">
+                                <input
+                                    type="text"
+                                    value={inputValue}
+                                    onChange={(e) => setInputValue(e.target.value)}
+                                    placeholder="Ask Alex's AI..."
+                                    className="flex-1 bg-slate-800 text-[11px] rounded-md px-2.5 py-1.5 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500/50 transition-colors"
+                                />
+                                <button type="submit" className="bg-gradient-to-r from-cyan-500 to-blue-600 px-2.5 rounded-md flex items-center justify-center text-white active:scale-95 transition-transform">
+                                    <FaPaperPlane className="text-[10px]" />
+                                </button>
+                            </form>
+                        </div>
+
+                        {/* Stats Grid */}
+                        <div className="grid grid-cols-3 gap-2">
+                            {stats.map((st, i) => (
+                                <motion.div 
+                                    whileHover={{ y: -2 }}
+                                    key={i} 
+                                    className="bg-white/5 border border-white/5 rounded-lg p-2 flex items-center gap-2 transition-all duration-300 hover:bg-white/10 group/stat"
+                                >
+                                    <motion.div 
+                                        whileHover={{ scale: 1.1, rotate: 5 }} 
+                                        className="w-6 h-6 rounded bg-slate-800 border border-cyan-500/10 text-cyan-400 flex items-center justify-center text-xs flex-shrink-0 group-hover/stat:border-cyan-500/30"
+                                    >
+                                        {st.icon}
                                     </motion.div>
                                     <div>
-                                        <div className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">{stat.number}</div>
-                                        <div className="text-xs text-gray-400 group-hover:text-cyan-400 transition-colors">{stat.label}</div>
+                                        <div className="text-xs font-bold text-white">{st.number}</div>
+                                        <div className="text-[9px] text-gray-400 font-medium">{st.label}</div>
                                     </div>
                                 </motion.div>
                             ))}
                         </div>
 
-                        {/* CTA Buttons */}
-                        <div className="flex flex-wrap gap-4 pt-4">
-                            <motion.button
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
-                                className="group relative px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-full text-sm font-semibold shadow-lg overflow-hidden"
+                        {/* CTA Button with Animation */}
+                        <div className="pt-0.5">
+                            <motion.button 
+                                whileHover={{ scale: 1.02 }}
+                                whileTap={{ scale: 0.98 }}
+                                className="group px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-[11px] uppercase tracking-wider font-bold rounded-full hover:opacity-95 transition-all inline-flex items-center gap-1.5 shadow-md shadow-cyan-500/5"
                             >
-                                <span className="relative z-10 flex items-center gap-2">
-                                    View Projects
-                                    <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
-                                </span>
-                                <motion.div
-                                    className="absolute inset-0 bg-gradient-to-r from-cyan-600 to-blue-600"
-                                    initial={{ x: "100%" }}
-                                    whileHover={{ x: 0 }}
-                                    transition={{ duration: 0.3 }}
-                                />
-                                <motion.div
-                                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-45"
-                                    animate={{ x: ["-100%", "200%"] }}
-                                    transition={{ duration: 2, repeat: Infinity }}
-                                />
+                                Let's Collaborate 
+                                <FaArrowRight className="text-[10px] group-hover:translate-x-1 transition-transform duration-300" />
                             </motion.button>
                         </div>
-
-                   
                     </motion.div>
+
                 </div>
             </div>
         </section>
