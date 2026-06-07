@@ -5,6 +5,7 @@ import ProfessionalProject from "./component/professionalProject";
 import EducationS from "./component/Education";
 import PersonalSkillsSection from "./component/PersonalSkils";
 import TestimonialSection from "./component/Testominal";
+import ContactSection from "./component/ContactUs";
 
 export default function Home() {
   return (
@@ -16,7 +17,7 @@ export default function Home() {
     <PersonalSkillsSection/>
     <ProfessionalProject/>
     <TestimonialSection/>
-    
+    <ContactSection/>    
     </>
   );
 }

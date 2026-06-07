@@ -36,7 +36,7 @@ export default function CreatorSkillsSection() {
     ];
 
     return (
-        <section className="py-24 relative overflow-hidden  text-white border-b border-white/5">
+        <section id="services" className="py-24 relative overflow-hidden  text-white border-b border-white/5">
             {/* Ambient Cyan & Blue Glowing Shadows */}
             <div className="absolute top-0 left-1/4 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
             <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-blue-500/5 rounded-full blur-[140px] pointer-events-none" />
@@ -45,7 +45,7 @@ export default function CreatorSkillsSection() {
                 
                 {/* Clean Centered Header */}
                 <div className="text-center mb-20">
-                    <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight   bg-gradient-to-r from-gray-400 via-gray-200 to-gray-500 bg-clip-text text-transparent">
+                    <h2 className="text-2xl md:text-4xl font-bold tracking-tight   bg-gradient-to-r from-gray-400 via-gray-200 to-gray-500 bg-clip-text text-transparent">
                          Creator Capabilities
                     </h2>
                     <div className="h-[2px] w-24 bg-gradient-to-r from-transparent via-cyan-500 to-transparent mx-auto mt-4" />

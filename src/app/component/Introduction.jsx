@@ -74,7 +74,7 @@ const Introduction = () => {
     };
 
     return (
-        <section className="py-12 md:py-16 relative overflow-hidden  text-white">
+        <section id="about" className="py-12 md:py-16 relative overflow-hidden  text-white">
             {/* Background Blurs */}
             <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-[450px] h-[450px] bg-blue-500/5 rounded-full blur-[140px] pointer-events-none" />

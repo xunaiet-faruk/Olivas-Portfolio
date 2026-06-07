@@ -90,11 +90,9 @@ const Banner = () => {
     };
 
     return (
-        <section className="relative w-full py-12 md:py-2 overflow-hidden bg-transparent select-none">
+        <section id="home" className="relative w-full py-12 md:py-2 overflow-hidden bg-transparent select-none">
             {/* Absolute Ambient Light Rays */}
-            <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
-            <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-blue-500/10 rounded-full blur-[150px] pointer-events-none" />
-
+   
             <div className="container mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     

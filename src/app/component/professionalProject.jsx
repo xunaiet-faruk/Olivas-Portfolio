@@ -79,7 +79,7 @@ export default function ProfessionalProject() {
         : projects.filter(p => p.category === activeTab);
 
     return (
-        <section className="py-12 md:py-16 relative overflow-hidden  text-white">
+        <section id="projects" className="py-12 md:py-16 relative overflow-hidden  text-white">
             {/* Background Blurs */}
             <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-blue-500/5 rounded-full blur-[120px] pointer-events-none" />
             <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-[120px] pointer-events-none" />
@@ -89,7 +89,7 @@ export default function ProfessionalProject() {
                 
                 {/* Heading */}
                 <div className="text-center mb-10">
-                    <h2 className="text-2xl md:text-4xl font-bold tracking-tight bg-gradient-to-r from-gray-400 via-gray-200 to-gray-500 bg-clip-text text-transparent">
+                    <h2 className="text-2xl font-bold md:text-4xl font-bold tracking-tight bg-gradient-to-r from-gray-400 via-gray-200 to-gray-500 bg-clip-text text-transparent">
                         Featured Creator Projects
                     </h2>
                     <div className="relative flex justify-center mt-2">

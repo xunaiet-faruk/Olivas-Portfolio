@@ -35,7 +35,7 @@ export default function UniqueEducationSection() {
     ];
 
     return (
-        <section className="py-20 relative overflow-hidden text-white">
+        <section id="education" className="py-20 relative overflow-hidden text-white">
             {/* Ambient Background Grid Overlay */}
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-60 pointer-events-none" />
 
@@ -85,7 +85,7 @@ export default function UniqueEducationSection() {
                     <div className="lg:col-span-7 flex flex-col justify-center">
                         <div className="mb-10 pl-4">
                             <div className="text-xs font-mono tracking-widest text-cyan-400 uppercase">Chronicle</div>
-                            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mt-1 bg-gradient-to-r from-gray-200 via-gray-400 to-gray-700 bg-clip-text text-transparent">
+                            <h2 className="text-2xl md:text-4xl font-bold tracking-tight mt-1 bg-gradient-to-r from-gray-200 via-gray-400 to-gray-700 bg-clip-text text-transparent">
                                 Education & 
                                 Milestones
                             </h2>

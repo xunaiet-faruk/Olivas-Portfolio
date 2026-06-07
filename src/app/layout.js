@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./shared/Navbar";
 import ClientLayout from "./component/ClientLayout";
+import FooterSection from "./component/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,6 +29,7 @@ export default function RootLayout({ children }) {
         <ClientLayout>
           <Navbar />
           {children}
+          <FooterSection/>
         </ClientLayout>
       </body>
     </html>

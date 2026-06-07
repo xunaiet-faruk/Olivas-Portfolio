@@ -48,7 +48,7 @@ export default function TestimonialSection() {
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 {/* Heading: First word capitalized, rest lowercase as requested */}
                 <div className="text-center mb-20">
-                    <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-gray-400 via-gray-200 to-gray-500 bg-clip-text text-transparent">
+                    <h2 className="text-2xl md:text-4xl font-bold tracking-tight bg-gradient-to-r from-gray-400 via-gray-200 to-gray-500 bg-clip-text text-transparent">
                         Creator Testimonials
                     </h2>
                     <div className="h-[2px] w-24 bg-gradient-to-r from-transparent via-cyan-500 to-transparent mx-auto mt-4" />
